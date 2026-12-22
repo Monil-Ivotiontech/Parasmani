@@ -1,0 +1,283 @@
+@using Parasmani.Controllers
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="container position-relative">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge-pill mb-3"><i class="bi bi-mortarboard-fill me-1"></i> Admissions Open for 2026-27</span>
+                <h1 class="mt-3 mb-3">Shaping <span class="highlight">Class 8-12</span> Toppers in Paldi, Ahmedabad</h1>
+                <p class="lead">Parasmani Classes blends expert faculty, small batches and result-driven teaching to help
+                    students master Maths &amp; Science (Std 8-10) and Chemistry &amp; Biology (Std 11-12) for board exams and NEET.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-cta btn-lg">Book a Free Demo Class</a>
+                    <a asp-controller="Home" asp-action="Courses" class="btn btn-lg" style="border:2px solid rgba(255,255,255,.4); color:#fff;">Explore Courses</a>
+                </div>
+                <div class="hero-stats mt-5 p-4">
+                    <div class="row text-center g-3">
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">15+</div>
+                            <div class="small text-secondary-light">Years</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">2000+</div>
+                            <div class="small text-secondary-light">Students</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">98%</div>
+                            <div class="small text-secondary-light">Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-visual">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="subject-chip text-center">
+                                <div class="fs-1 mb-2" style="color:var(--gold-light);"><partial name="_FlaskIcon" /></div>
+                                <h5 class="text-white mb-1">Chemistry</h5>
+                                <p class="small text-secondary-light mb-0">Std 11 &amp; 12</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="subject-chip text-center">
+                                <i class="bi bi-heart-pulse fs-1 mb-2" style="color:var(--gold-light);"></i>
+                                <h5 class="text-white mb-1">Biology</h5>
+                                <p class="small text-secondary-light mb-0">Std 11 &amp; 12</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="subject-chip text-center">
+                                <i class="bi bi-lightbulb fs-1 mb-2" style="color:var(--gold-light);"></i>
+                                <h5 class="text-white mb-1">Maths &amp; Science</h5>
+                                <p class="small text-secondary-light mb-0">Std 8, 9 &amp; 10</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="subject-chip text-center">
+                                <i class="bi bi-mortarboard-fill fs-1 mb-2" style="color:var(--gold-light);"></i>
+                                <h5 class="text-white mb-1">NEET Prep</h5>
+                                <p class="small text-secondary-light mb-0">Integrated Batch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stat-strip py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            @foreach (var stat in HomeController.Stats)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon"><i class="bi @stat.Icon"></i></div>
+                    <div class="stat-value">@stat.Value</div>
+                    <div class="stat-label">@stat.Label</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Take a Look Inside</span>
+            <h2 class="section-title mt-2">See Parasmani Classes in Action</h2>
+            <p class="section-lead mx-auto">A quick glimpse of how we teach, mentor and prepare students for board exams and NEET.</p>
+        </div>
+        <div class="video-showcase mx-auto">
+            <video controls preload="metadata" class="w-100 h-100">
+                <source src="~/videos/institute-intro.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Our Programs</span>
+            <h2 class="section-title mt-2">Courses Built for Std 8 to 12</h2>
+            <p class="section-lead mx-auto">Focused batches for Maths &amp; Science and Chemistry &amp; Biology, aligned with school and board syllabus plus NEET requirements.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var course in HomeController.CourseList.Take(6))
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="course-icon">
+                            @if (course.Icon == "svg-flask")
+                            {
+                                <partial name="_FlaskIcon" />
+                            }
+                            else
+                            {
+                                <i class="bi @course.Icon"></i>
+                            }
+                        </div>
+                        <span class="course-standard-badge">@course.Standard</span>
+                        <h4>@course.Title</h4>
+                        <p class="text-muted small mb-2 fw-semibold">@course.Subjects</p>
+                        <p class="text-muted">@course.Description</p>
+                        <a asp-controller="Home" asp-action="Courses" class="fw-semibold" style="color:var(--navy);">
+                            Learn more <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <span class="eyebrow">Why Parasmani</span>
+                <h2 class="section-title mt-2 mb-4">Why Students &amp; Parents Choose Us</h2>
+                <div class="why-item">
+                    <div class="why-icon"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <h6 class="mb-1">Small Batch Size</h6>
+                        <p class="text-muted mb-0 small">Limited students per batch ensures personal attention for every child.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon"><i class="bi bi-journal-check"></i></div>
+                    <div>
+                        <h6 class="mb-1">Weekly Tests &amp; Feedback</h6>
+                        <p class="text-muted mb-0 small">Regular assessments and parent-teacher updates keep progress on track.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon"><i class="bi bi-file-earmark-text"></i></div>
+                    <div>
+                        <h6 class="mb-1">Well-Structured Study Material</h6>
+                        <p class="text-muted mb-0 small">Concise notes, diagrams and question banks designed by expert faculty.</p>
+                    </div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon"><i class="bi bi-camera-video"></i></div>
+                    <div>
+                        <h6 class="mb-1">Doubt-Solving Sessions</h6>
+                        <p class="text-muted mb-0 small">Dedicated doubt-clearing time every week, in-person and online.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="cta-band">
+                    <h3 class="text-white mb-3">Ready to Begin Your Journey to Success?</h3>
+                    <p class="text-secondary-light">Join Parasmani Classes and get access to expert faculty, structured
+                        curriculum and a proven track record of board and NEET results.</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:var(--gold-light);"></i>Free demo class</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:var(--gold-light);"></i>Flexible batch timings</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:var(--gold-light);"></i>Scholarship for meritorious students</li>
+                    </ul>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-cta">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Our Mentors</span>
+            <h2 class="section-title mt-2">Meet Our Expert Faculty</h2>
+            <p class="section-lead mx-auto">Learn from experienced, subject-specialist teachers dedicated to your success.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach (var f in HomeController.FacultyList)
+            {
+                <div class="col-sm-8 col-lg-4">
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">@f.Initials</div>
+                        <h6 class="mb-1">@f.Name</h6>
+                        <p class="small mb-1 fw-semibold" style="color:var(--teal);">@f.Subject</p>
+                        <p class="small text-muted mb-0">@f.Qualification</p>
+                        <p class="small text-muted">@f.Experience</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Home" asp-action="Faculty" class="btn btn-outline-navy">View All Faculty</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Success Stories</span>
+            <h2 class="section-title mt-2">What Our Students Say</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var t in HomeController.Testimonials)
+            {
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="mb-2">
+                            @for (int i = 0; i < t.Rating; i++)
+                            {
+                                <i class="bi bi-star-fill"></i>
+                            }
+                        </div>
+                        <p class="text-muted">"@t.Quote"</p>
+                        <div class="d-flex align-items-center gap-3 mt-3">
+                            <div class="testimonial-avatar">@t.Name.Substring(0,1)</div>
+                            <div>
+                                <h6 class="mb-0">@t.Name</h6>
+                                <p class="small text-muted mb-0">@t.Batch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <span class="eyebrow">Results</span>
+                <h2 class="section-title mt-2 mb-3">Proud Moments of Parasmani</h2>
+                <p class="section-lead">Year after year, our students achieve outstanding results in board exams and NEET.
+                    Here are a few of our recent achievers.</p>
+                <a asp-controller="Home" asp-action="Results" class="btn btn-navy mt-2">See All Results</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    @foreach (var r in HomeController.ResultList)
+                    {
+                        <div class="col-sm-6">
+                            <div class="result-card">
+                                <h6 class="mb-1">@r.Name</h6>
+                                <p class="small text-muted mb-1">@r.Achievement</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small text-muted">@r.Year</span>
+                                    @if (!string.IsNullOrEmpty(r.Percentage))
+                                    {
+                                        <span class="fw-bold" style="color:var(--teal);">@r.Percentage</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

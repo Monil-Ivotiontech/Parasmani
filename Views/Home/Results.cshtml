@@ -1,0 +1,88 @@
+@model List<Parasmani.Models.ResultHighlightViewModel>
+@using Parasmani.Controllers
+@{
+    ViewData["Title"] = "Results";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="text-white mb-2">Our Results</h1>
+        <p class="mb-0"><a asp-controller="Home" asp-action="Index" class="breadcrumb-link">Home</a> / Results</p>
+    </div>
+</section>
+
+<section class="stat-strip py-5">
+    <div class="container">
+        <div class="row text-center g-4">
+            @foreach (var stat in HomeController.Stats)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="stat-icon"><i class="bi @stat.Icon"></i></div>
+                    <div class="stat-value">@stat.Value</div>
+                    <div class="stat-label">@stat.Label</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:680px;">
+            <span class="eyebrow">Achievements</span>
+            <h2 class="section-title mt-2">Our Star Performers</h2>
+            <p class="section-lead mx-auto">We are proud of every student who has walked through our doors. Here are a few of our recent highlights.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var r in Model)
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="result-card">
+                        <i class="bi bi-trophy-fill fs-3 mb-2" style="color:var(--gold);"></i>
+                        <h6 class="mb-1">@r.Name</h6>
+                        <p class="small text-muted mb-1">@r.Achievement</p>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="small text-muted">@r.Year</span>
+                            @if (!string.IsNullOrEmpty(r.Percentage))
+                            {
+                                <span class="fw-bold" style="color:var(--teal);">@r.Percentage</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Testimonials</span>
+            <h2 class="section-title mt-2">Hear From Our Students</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var t in HomeController.Testimonials)
+            {
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="mb-2">
+                            @for (int i = 0; i < t.Rating; i++)
+                            {
+                                <i class="bi bi-star-fill"></i>
+                            }
+                        </div>
+                        <p class="text-muted">"@t.Quote"</p>
+                        <div class="d-flex align-items-center gap-3 mt-3">
+                            <div class="testimonial-avatar">@t.Name.Substring(0,1)</div>
+                            <div>
+                                <h6 class="mb-0">@t.Name</h6>
+                                <p class="small text-muted mb-0">@t.Batch</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

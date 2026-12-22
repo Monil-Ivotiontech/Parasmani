@@ -1,0 +1,35 @@
+@model List<Parasmani.Models.FacultyViewModel>
+@{
+    ViewData["Title"] = "Faculty";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="text-white mb-2">Our Faculty</h1>
+        <p class="mb-0"><a asp-controller="Home" asp-action="Index" class="breadcrumb-link">Home</a> / Faculty</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:680px;">
+            <span class="eyebrow">Meet the Team</span>
+            <h2 class="section-title mt-2">Learn From Subject Experts</h2>
+            <p class="section-lead mx-auto">Meet Neel Sir and Riddhi Mam, the tutors behind Parasmani Classes, bringing years of combined teaching experience in Maths, Science, Chemistry and Biology.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            @foreach (var f in Model)
+            {
+                <div class="col-sm-8 col-lg-4">
+                    <div class="faculty-card">
+                        <div class="faculty-avatar">@f.Initials</div>
+                        <h6 class="mb-1">@f.Name</h6>
+                        <p class="small mb-1 fw-semibold" style="color:var(--teal);">@f.Subject</p>
+                        <p class="small text-muted mb-0">@f.Qualification</p>
+                        <p class="small text-muted">@f.Experience</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,61 @@
+@model List<Parasmani.Models.CourseViewModel>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="text-white mb-2">Our Courses</h1>
+        <p class="mb-0"><a asp-controller="Home" asp-action="Index" class="breadcrumb-link">Home</a> / Courses</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:680px;">
+            <span class="eyebrow">Programs</span>
+            <h2 class="section-title mt-2">Maths, Science, Chemistry &amp; Biology Batches for Std 8 to 12</h2>
+            <p class="section-lead mx-auto">Each course is designed around the latest school and board syllabus, with
+                additional focus for students preparing for NEET.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var course in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="course-card">
+                        <div class="course-icon">
+                            @if (course.Icon == "svg-flask")
+                            {
+                                <partial name="_FlaskIcon" />
+                            }
+                            else
+                            {
+                                <i class="bi @course.Icon"></i>
+                            }
+                        </div>
+                        <span class="course-standard-badge">@course.Standard</span>
+                        <h4>@course.Title</h4>
+                        <p class="text-muted small mb-2 fw-semibold">@course.Subjects</p>
+                        <p class="text-muted">@course.Description</p>
+                        <ul class="list-unstyled small text-muted mb-3">
+                            <li class="mb-1"><i class="bi bi-check2 me-1" style="color:var(--teal);"></i>Weekly tests &amp; performance reports</li>
+                            <li class="mb-1"><i class="bi bi-check2 me-1" style="color:var(--teal);"></i>Printed notes &amp; question banks</li>
+                            <li class="mb-1"><i class="bi bi-check2 me-1" style="color:var(--teal);"></i>Doubt-solving sessions</li>
+                        </ul>
+                        <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-navy w-100">Enquire Now</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="cta-band text-center">
+            <h3 class="text-white mb-2">Not Sure Which Batch Is Right for You?</h3>
+            <p class="text-secondary-light mb-4">Talk to our counsellors and get a personalised recommendation, along with a free demo class.</p>
+            <a asp-controller="Home" asp-action="Contact" class="btn btn-cta">Get Free Counselling</a>
+        </div>
+    </div>
+</section>
