@@ -489,3 +489,6 @@ a { text-decoration: none; }
 .btn-cta:hover,.btn-navy:hover,.btn-whatsapp:hover{transform:translateY(-3px) scale(1.02)}
 @media(max-width:768px){.chip-b{left:2px}.chip-c{right:2px}.hero-3d-card{transform:none}.hero-3d-card img{height:250px}}
 @media(prefers-reduced-motion:reduce){.hero::after,.hero-float-chip{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+.video-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.video-card iframe{border:0;width:100%;height:100%}
