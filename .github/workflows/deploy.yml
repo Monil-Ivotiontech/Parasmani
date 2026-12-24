@@ -1,0 +1,49 @@
+name: Deploy .NET app
+
+on:
+  push:
+    branches: [ main ]   # change if your branch is "master"
+  workflow_dispatch:
+
+concurrency: deploy
+
+env:
+  # Site folder relative to the FTP login folder. Must end with /
+  REMOTE_DIR: httpdocs/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.0'   # match your project
+
+      - name: Publish
+        run: dotnet publish path/to/Parasmani.csproj -c Release -o ./publish
+
+      - name: Take site offline (releases locked DLLs on IIS)
+        run: |
+          echo "Updating, please wait..." > app_offline.htm
+          curl --ssl-reqd --ftp-create-dirs -T app_offline.htm \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR}app_offline.htm"
+
+      - name: Upload files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./publish/
+          server-dir: ${{ env.REMOTE_DIR }}
+
+      - name: Bring site online
+        if: always()
+        run: |
+          curl --ssl-reqd -Q "DELE ${REMOTE_DIR}app_offline.htm" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            "ftp://${{ secrets.FTP_SERVER }}/"
