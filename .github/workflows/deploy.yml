@@ -9,7 +9,7 @@ concurrency: deploy
 
 env:
   # Site folder relative to the FTP login folder. Must end with /
-  REMOTE_DIR: parasmani.ivotiontech.co.in/   # subdomain folder, confirm in FTP
+  REMOTE_DIR: /   # subdomain folder, confirm in FTP
 
 jobs:
   deploy:
