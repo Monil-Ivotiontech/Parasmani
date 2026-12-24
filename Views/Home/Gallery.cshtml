@@ -1,0 +1,68 @@
+@model List<Parasmani.Models.GalleryPhotoViewModel>
+@using Parasmani.Controllers
+@{
+    ViewData["Title"] = "Gallery";
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="text-white mb-2">Gallery</h1>
+        <p class="mb-0"><a asp-controller="Home" asp-action="Index" class="breadcrumb-link">Home</a> / Gallery</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Life at Parasmani</span>
+            <h2 class="section-title mt-2">Our Classes &amp; Students</h2>
+            <p class="section-lead mx-auto">A look inside our classrooms, our student community and the achievements we celebrate together. Tap any photo to view it larger.</p>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var photo in Model)
+            {
+                <div class="col-sm-6 col-lg-4">
+                    <button type="button" class="gallery-card w-100 text-start"
+                            data-bs-toggle="modal" data-bs-target="#galleryLightbox"
+                            data-gallery-image="@Url.Content(photo.ImagePath)"
+                            data-gallery-title="@photo.Title"
+                            data-gallery-caption="@photo.Caption"
+                            aria-label="View larger photo: @photo.Title">
+                        <img src="@Url.Content(photo.ImagePath)" alt="@photo.AltText" loading="lazy" />
+                        <span class="gallery-caption">
+                            <strong>@photo.Title</strong>
+                            <small>@photo.Caption</small>
+                        </span>
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div class="cta-band text-center mt-5">
+            <h3 class="text-white mb-3">Want to See Parasmani in Person?</h3>
+            <p class="text-secondary-light mb-4">Book a free demo class or ask us anything on WhatsApp.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <a href="@HomeController.WhatsAppEnquiryUrl" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">
+                    <i class="bi bi-whatsapp me-2"></i>Enquire on WhatsApp
+                </a>
+                <a asp-controller="Home" asp-action="Contact" class="btn btn-cta btn-lg">Book a Free Demo Class</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="galleryLightbox" tabindex="-1" aria-labelledby="galleryLightboxTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="galleryLightboxTitle">Gallery</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="galleryLightboxImage" src="" alt="" class="img-fluid rounded-3" />
+                <p id="galleryLightboxCaption" class="text-muted mt-3 mb-0"></p>
+            </div>
+        </div>
+    </div>
+</div>

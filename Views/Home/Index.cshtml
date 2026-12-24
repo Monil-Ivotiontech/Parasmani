@@ -10,7 +10,7 @@
                 <span class="badge-pill mb-3"><i class="bi bi-mortarboard-fill me-1"></i> Admissions Open for 2026-27</span>
                 <h1 class="mt-3 mb-3">Shaping <span class="highlight">Class 8-12</span> Toppers in Paldi, Ahmedabad</h1>
                 <p class="lead">Parasmani Classes blends expert faculty, small batches and result-driven teaching to help
-                    students master Maths &amp; Science (Std 8-10) and Chemistry &amp; Biology (Std 11-12) for board exams and NEET.</p>
+                    students master Maths &amp; Science (Std 8-10) and Chemistry &amp; Biology (Std 11-12) for board exams and competitive exams like JEE, NEET and GUJCET.</p>
                 <div class="d-flex flex-wrap gap-3 mt-4">
                     <a asp-controller="Home" asp-action="Contact" class="btn btn-cta btn-lg">Book a Free Demo Class</a>
                     <a asp-controller="Home" asp-action="Courses" class="btn btn-lg" style="border:2px solid rgba(255,255,255,.4); color:#fff;">Explore Courses</a>
@@ -33,36 +33,17 @@
                 </div>
             </div>
             <div class="col-lg-6">
-                <div class="hero-visual">
-                    <div class="row g-3">
-                        <div class="col-6">
-                            <div class="subject-chip text-center">
-                                <div class="fs-1 mb-2" style="color:var(--gold-light);"><partial name="_FlaskIcon" /></div>
-                                <h5 class="text-white mb-1">Chemistry</h5>
-                                <p class="small text-secondary-light mb-0">Std 11 &amp; 12</p>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="subject-chip text-center">
-                                <i class="bi bi-heart-pulse fs-1 mb-2" style="color:var(--gold-light);"></i>
-                                <h5 class="text-white mb-1">Biology</h5>
-                                <p class="small text-secondary-light mb-0">Std 11 &amp; 12</p>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="subject-chip text-center">
-                                <i class="bi bi-lightbulb fs-1 mb-2" style="color:var(--gold-light);"></i>
-                                <h5 class="text-white mb-1">Maths &amp; Science</h5>
-                                <p class="small text-secondary-light mb-0">Std 8, 9 &amp; 10</p>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="subject-chip text-center">
-                                <i class="bi bi-mortarboard-fill fs-1 mb-2" style="color:var(--gold-light);"></i>
-                                <h5 class="text-white mb-1">NEET Prep</h5>
-                                <p class="small text-secondary-light mb-0">Integrated Batch</p>
-                            </div>
-                        </div>
+                <div class="hero-visual hero-3d-scene" id="heroScene">
+                    <div class="hero-3d-card tilt">
+                        <img src="~/images/gallery/students-group-photo.jpg" alt="Parasmani Classes students with Dr. Neel Sir" />
+                        <div class="hero-3d-badge"><i class="bi bi-star-fill"></i> 4.9 Rated on Google</div>
+                    </div>
+                    <div class="hero-float-chip chip-a"><i class="bi bi-mortarboard-fill"></i> JEE / NEET / GUJCET</div>
+                    <div class="hero-float-chip chip-b"><i class="bi bi-trophy-fill"></i> 100/100 Toppers</div>
+                    <div class="hero-float-chip chip-c"><i class="bi bi-people-fill"></i> Small Batches</div>
+                    <div class="row g-3 mt-2">
+                        <div class="col-6"><div class="subject-chip tilt text-center"><h5 class="text-white mb-1">Chemistry &amp; Biology</h5><p class="small text-secondary-light mb-0">Std 11 &amp; 12</p></div></div>
+                        <div class="col-6"><div class="subject-chip tilt text-center"><h5 class="text-white mb-1">Maths &amp; Science</h5><p class="small text-secondary-light mb-0">Std 8, 9 &amp; 10</p></div></div>
                     </div>
                 </div>
             </div>
@@ -90,7 +71,7 @@
         <div class="text-center mx-auto mb-5" style="max-width:640px;">
             <span class="eyebrow">Take a Look Inside</span>
             <h2 class="section-title mt-2">See Parasmani Classes in Action</h2>
-            <p class="section-lead mx-auto">A quick glimpse of how we teach, mentor and prepare students for board exams and NEET.</p>
+            <p class="section-lead mx-auto">A quick glimpse of how we teach, mentor and prepare students for board exams and JEE, NEET and GUJCET.</p>
         </div>
         <div class="video-showcase mx-auto">
             <video controls preload="metadata" class="w-100 h-100">
@@ -106,7 +87,7 @@
         <div class="text-center mx-auto mb-5" style="max-width:640px;">
             <span class="eyebrow">Our Programs</span>
             <h2 class="section-title mt-2">Courses Built for Std 8 to 12</h2>
-            <p class="section-lead mx-auto">Focused batches for Maths &amp; Science and Chemistry &amp; Biology, aligned with school and board syllabus plus NEET requirements.</p>
+            <p class="section-lead mx-auto">Focused batches for Maths &amp; Science and Chemistry &amp; Biology, aligned with school and board syllabus plus JEE, NEET and GUJCET requirements.</p>
         </div>
         <div class="row g-4">
             @foreach (var course in HomeController.CourseList.Take(6))
@@ -176,7 +157,7 @@
                 <div class="cta-band">
                     <h3 class="text-white mb-3">Ready to Begin Your Journey to Success?</h3>
                     <p class="text-secondary-light">Join Parasmani Classes and get access to expert faculty, structured
-                        curriculum and a proven track record of board and NEET results.</p>
+                        curriculum and a proven track record of board and competitive exam (JEE, NEET and GUJCET) results.</p>
                     <ul class="list-unstyled mb-4">
                         <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:var(--gold-light);"></i>Free demo class</li>
                         <li class="mb-2"><i class="bi bi-check-circle-fill me-2" style="color:var(--gold-light);"></i>Flexible batch timings</li>
@@ -248,13 +229,95 @@
     </div>
 </section>
 
+<section class="section" id="google-reviews">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:680px;">
+            <span class="eyebrow"><i class="bi bi-google me-1"></i> Google Reviews</span>
+            <h2 class="section-title mt-2">Rated @HomeController.GoogleRating.ToString("0.0") on Google</h2>
+            <div class="google-rating-summary mt-3">
+                <span class="google-rating-value">@HomeController.GoogleRating.ToString("0.0")</span>
+                <span class="google-stars" aria-label="@HomeController.GoogleRating.ToString("0.0") out of 5 stars">
+                    @for (int i = 0; i < 5; i++)
+                    {
+                        <i class="bi bi-star-fill"></i>
+                    }
+                </span>
+                <span class="text-muted fw-semibold">@HomeController.GoogleReviewCount Google reviews</span>
+            </div>
+            <p class="section-lead mx-auto mt-3">See what students and parents say about Parasmani Classes on Google.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                <a href="@HomeController.GoogleReviewsUrl" target="_blank" rel="noopener" class="btn btn-navy">
+                    <i class="bi bi-google me-2"></i>Read reviews on Google
+                </a>
+                <a href="@HomeController.GoogleReviewsUrl" target="_blank" rel="noopener" class="btn btn-outline-navy">
+                    <i class="bi bi-pencil-square me-2"></i>Write a review
+                </a>
+                <a href="@HomeController.WhatsAppEnquiryUrl" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                    <i class="bi bi-whatsapp me-2"></i>Enquire on WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="row g-4">
+            @foreach (var review in HomeController.GoogleReviews)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="google-review-card">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="testimonial-avatar">@review.ReviewerName.Substring(0, 1).ToUpper()</div>
+                            <div>
+                                <h6 class="mb-0">@review.ReviewerName</h6>
+                                <p class="small text-muted mb-0">@review.RelativeDate &middot; via Google</p>
+                            </div>
+                            <i class="bi bi-google ms-auto google-review-icon" aria-hidden="true"></i>
+                        </div>
+                        <div class="google-stars mb-2" aria-label="@review.Rating out of 5 stars">
+                            @for (int i = 0; i < review.Rating; i++)
+                            {
+                                <i class="bi bi-star-fill"></i>
+                            }
+                        </div>
+                        <p class="text-muted mb-0">@review.Text</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="gallery-preview">
+    <div class="container">
+        <div class="text-center mx-auto mb-5" style="max-width:640px;">
+            <span class="eyebrow">Gallery</span>
+            <h2 class="section-title mt-2">Life at Parasmani Classes</h2>
+            <p class="section-lead mx-auto">Our students, classrooms and proud achievement moments.</p>
+        </div>
+        <div class="row g-4">
+            @foreach (var photo in HomeController.GalleryPhotos.Take(6))
+            {
+                <div class="col-md-4">
+                    <a asp-controller="Home" asp-action="Gallery" class="gallery-card d-block">
+                        <img src="@Url.Content(photo.ImagePath)" alt="@photo.AltText" loading="lazy" />
+                        <span class="gallery-caption">
+                            <strong>@photo.Title</strong>
+                            <small>@photo.Caption</small>
+                        </span>
+                    </a>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="Home" asp-action="Gallery" class="btn btn-navy">View Full Gallery <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
 <section class="section">
     <div class="container">
         <div class="row align-items-center g-5">
             <div class="col-lg-5">
                 <span class="eyebrow">Results</span>
                 <h2 class="section-title mt-2 mb-3">Proud Moments of Parasmani</h2>
-                <p class="section-lead">Year after year, our students achieve outstanding results in board exams and NEET.
+                <p class="section-lead">Year after year, our students achieve outstanding results in board exams and competitive exams like JEE, NEET and GUJCET.
                     Here are a few of our recent achievers.</p>
                 <a asp-controller="Home" asp-action="Results" class="btn btn-navy mt-2">See All Results</a>
             </div>

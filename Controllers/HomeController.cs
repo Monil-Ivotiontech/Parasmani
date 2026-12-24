@@ -58,22 +58,22 @@ public class HomeController : Controller
         new CourseViewModel
         {
             Standard = "Std 11 & 12",
-            Title = "NEET Foundation",
+            Title = "JEE / NEET / GUJCET Foundation",
             Subjects = "Chemistry & Biology",
             Icon = "svg-flask",
-            Description = "Integrated board + NEET batch combining Chemistry and Biology with regular mock tests and performance tracking."
+            Description = "Integrated board + competitive exam batch for JEE, NEET and GUJCET, combining Chemistry and Biology with regular mock tests and performance tracking."
         },
     };
 
     public static readonly List<FacultyViewModel> FacultyList = new()
     {
-        new FacultyViewModel { Name = "Neel Sir", Subject = "Chemistry", Qualification = "M.Sc Chemistry", Experience = "Std 11-12 Science stream faculty", Initials = "NS" },
+        new FacultyViewModel { Name = "Dr. Neel Sir", Subject = "Chemistry", Qualification = "PhD, M.Sc Chemistry", Experience = "Std 11-12 Science stream faculty", Initials = "NS" },
         new FacultyViewModel { Name = "Riddhi Mam", Subject = "Biology & Science", Qualification = "M.Sc Biology, B.Ed", Experience = "Std 8-12 Biology & Science faculty", Initials = "RM" },
     };
 
     public static readonly List<TestimonialViewModel> Testimonials = new()
     {
-        new TestimonialViewModel { Name = "Priya Mehta", Batch = "Std 12 - Batch 2025", Quote = "Neel Sir's Chemistry classes made even the toughest organic reactions easy to remember. Scored 96% in boards!", Rating = 5 },
+        new TestimonialViewModel { Name = "Priya Mehta", Batch = "Std 12 - Batch 2025", Quote = "Dr. Neel Sir's Chemistry classes made even the toughest organic reactions easy to remember. Scored 96% in boards!", Rating = 5 },
         new TestimonialViewModel { Name = "Arjun Patel", Batch = "Std 12 - Batch 2025", Quote = "Riddhi Mam's Biology diagrams and revision notes here are unmatched. Cleared NEET with a great rank.", Rating = 5 },
         new TestimonialViewModel { Name = "Sneha Desai", Batch = "Std 9 - Batch 2026", Quote = "Small batches, personal attention and weekly tests keep me on track every single week.", Rating = 5 },
     };
@@ -94,9 +94,42 @@ public class HomeController : Controller
         new StatViewModel { Value = "Class 8-12", Label = "Grades Covered", Icon = "bi-mortarboard-fill" },
     };
 
-    public const string InstituteAddress = "Freniben Desai Marg, near Hiral Complex, Ashoknagar Society, Bhatta, Paldi, Ahmedabad";
-    public const string InstitutePhone = "+91 98765 43210";
-    public const string InstituteTimings = "Monday - Saturday: 9:00 AM - 9:00 PM";
+    public const string InstituteAddress = "Shree Sahjananand Plaza, Freniben Desai Marg, near Hiral Complex, Ashoknagar Society, Bhatta, Paldi, Ahmedabad, Gujarat 380007";
+    public const string InstitutePhone = "+91 80004 56649";
+    public const string InstituteTimings = "Monday - Saturday: 7:00 AM - 10:00 PM, Sunday: 9:00 AM - 1:00 PM";
+
+    // Verified from the institute's Google listing (link supplied by the institute).
+    public const string GoogleReviewsUrl = "https://share.google/nVoyRhrPSC99Gdsww";
+    public const double GoogleRating = 4.9;
+    public const int GoogleReviewCount = 180;
+    public const string WhatsAppEnquiryUrl = "https://wa.me/918000456649?text=Hello%20Parasmani%20Classes%2C%20I%20want%20to%20enquire%20about%20admission%2Fcourses.";
+
+    public static readonly List<GoogleReviewViewModel> GoogleReviews = new()
+    {
+        new GoogleReviewViewModel { ReviewerName = "Ankita Shah", Rating = 5, RelativeDate = "2 months ago", Text = "The best class ever !! Teaching is very good, all teachers are very friendly and the environment is also amazing. It is a great class for std 11 and 12 science. It also has best board exam results. I highly recommend to join this class." },
+        new GoogleReviewViewModel { ReviewerName = "rashid shaikh", Rating = 5, RelativeDate = "4 months ago", Text = "Very good teachers and staff. They give personal attention to every student. Best for 11-12 science board and GUJCET/NEET/JEE preparation. Highly recommend" },
+        new GoogleReviewViewModel { ReviewerName = "Hitesh Makwana", Rating = 5, RelativeDate = "4 months ago", Text = "I highly recommend this class. My child is studying here and his performance has improved a lot. The teachers are very caring and they give personal attention to each student. The environment is good for learning. Best class for 11th and 12th science students in Paldi, Ahmedabad" },
+        new GoogleReviewViewModel { ReviewerName = "tathya patel", Rating = 5, RelativeDate = "4 months ago", Text = "One of the best classes for Science students! The faculty is experienced, supportive, and always ready to clear doubts. Regular tests and personal attention make a big difference. Highly recommended for Class 11-12 Board, GUJCET, NEET & JEE preparation." },
+        new GoogleReviewViewModel { ReviewerName = "Krishiv Shah", Rating = 5, RelativeDate = "4 months ago", Text = "Best teachers all faculties are nice & very helpful" },
+        new GoogleReviewViewModel { ReviewerName = "Deep Patel", Rating = 5, RelativeDate = "4 months ago", Text = "Best classes in paldi" },
+    };
+
+    public static readonly List<GalleryPhotoViewModel> GalleryPhotos = new()
+    {
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/students-group-photo.jpg", Title = "Our Students", Caption = "Parasmani students together with Dr. Neel Sir", AltText = "Large group photo of Parasmani Classes students wearing Neel Sir caps" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/classroom-students-writing.jpg", Title = "Inside the Classroom", Caption = "Students focused during class", AltText = "Parasmani students writing and studying at desks in a classroom" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/classroom-test-practice.jpg", Title = "Test Practice", Caption = "Regular tests keep students exam-ready", AltText = "Parasmani students writing a test in a classroom" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/student-of-the-year.jpg", Title = "Student of the Year", Caption = "GSEB Class 10 topper - Science 98, S.Maths 98", AltText = "Parasmani GSEB Class 10 student of the year poster, Science 98 and S.Maths 98" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/maths-science-speciality.jpg", Title = "Our Speciality", Caption = "Focused Maths & Science teaching by Dr. Neel Sir", AltText = "Parasmani Classes poster about Maths and Science speciality" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/neel-sir-with-student.jpg", Title = "Personal Attention", Caption = "Personal attention from Dr. Neel Sir", AltText = "Dr. Neel Sir guiding a student at a study desk" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/science-topper-bindi-shah.jpg", Title = "Science Topper", Caption = "Bindi Shah - 100/100 in Std 10 Science", AltText = "Bindi Shah Std 10 Science 100 out of 100 result poster" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/maths-topper-shah-punya.jpg", Title = "Maths Topper", Caption = "Shah Punya - 100/100 in Std 10 Maths", AltText = "Shah Punya Std 10 Maths 100 out of 100 result poster" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/student-of-the-year-yashvi.jpg", Title = "Student of the Year", Caption = "Yashvi Shah - Science 99, Std Maths 95", AltText = "Yashvi Shah student of the year poster" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/board-science-results-2024-25.jpg", Title = "Board Results 2024-25", Caption = "Std 10 Science results 2024-25", AltText = "Parasmani Std 10 Science board results 2024-25 list" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/chemistry-topper-grade11.jpg", Title = "Chemistry Achiever", Caption = "Grade XI Chemistry achiever - 48/50", AltText = "Grade XI Chemistry achiever Dhruv Khatri 48 out of 50" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/maths-achiever-jinay.jpg", Title = "Maths Achiever", Caption = "Jinay - 79/80 in Class 9 Maths", AltText = "Jinay Class 9 CBSE Maths achiever 79 out of 80" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/parasmani-parivaar-christmas.jpg", Title = "Parasmani Parivaar", Caption = "Parasmani Parivaar celebrations", AltText = "Parasmani Parivaar Christmas celebration with teachers and students" },
+    };
 
     public IActionResult Index()
     {
@@ -123,6 +156,11 @@ public class HomeController : Controller
         return View(ResultList);
     }
 
+    public IActionResult Gallery()
+    {
+        return View(GalleryPhotos);
+    }
+
     [HttpGet]
     public IActionResult Contact()
     {
@@ -138,9 +176,29 @@ public class HomeController : Controller
             return View(model);
         }
 
-        _logger.LogInformation("Contact enquiry received from {Name} ({Phone})", model.Name, model.Phone);
-        TempData["ContactSuccess"] = $"Thank you, {model.Name}! We have received your enquiry and will contact you shortly.";
-        return RedirectToAction(nameof(Contact));
+        _logger.LogInformation("Contact enquiry from {Name} ({Standard}) handed to WhatsApp", model.Name, model.Standard);
+
+        // There is no mailbox/database behind this form yet, so hand the enquiry
+        // straight to the institute's WhatsApp instead of only logging it.
+        // The visitor confirms by pressing Send in WhatsApp.
+        var lines = new List<string>
+        {
+            "Hello Parasmani Classes, I want to book a free demo class.",
+            $"Name: {model.Name.Trim()}",
+            $"Phone: {model.Phone.Trim()}",
+            $"Standard: {model.Standard.Trim()}"
+        };
+        if (!string.IsNullOrWhiteSpace(model.Email))
+        {
+            lines.Add($"Email: {model.Email.Trim()}");
+        }
+        if (!string.IsNullOrWhiteSpace(model.Message))
+        {
+            lines.Add($"Message: {model.Message.Trim()}");
+        }
+
+        var text = Uri.EscapeDataString(string.Join("\n", lines));
+        return Redirect($"https://wa.me/918000456649?text={text}");
     }
 
     public IActionResult Privacy()

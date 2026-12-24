@@ -63,3 +63,19 @@ public class ContactMessageViewModel
     [Display(Name = "Message")]
     public string? Message { get; set; }
 }
+
+public class GoogleReviewViewModel
+{
+    public string ReviewerName { get; set; } = "";
+    public int Rating { get; set; } = 5;
+    public string RelativeDate { get; set; } = "";
+    public string Text { get; set; } = "";
+}
+
+public class GalleryPhotoViewModel
+{
+    public string ImagePath { get; set; } = "";
+    public string Title { get; set; } = "";
+    public string Caption { get; set; } = "";
+    public string AltText { get; set; } = "";
+}
