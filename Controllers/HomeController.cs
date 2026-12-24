@@ -129,6 +129,13 @@ public class HomeController : Controller
         new GalleryPhotoViewModel { ImagePath = "~/images/gallery/chemistry-topper-grade11.jpg", Title = "Chemistry Achiever", Caption = "Grade XI Chemistry achiever - 48/50", AltText = "Grade XI Chemistry achiever Dhruv Khatri 48 out of 50" },
         new GalleryPhotoViewModel { ImagePath = "~/images/gallery/maths-achiever-jinay.jpg", Title = "Maths Achiever", Caption = "Jinay - 79/80 in Class 9 Maths", AltText = "Jinay Class 9 CBSE Maths achiever 79 out of 80" },
         new GalleryPhotoViewModel { ImagePath = "~/images/gallery/parasmani-parivaar-christmas.jpg", Title = "Parasmani Parivaar", Caption = "Parasmani Parivaar celebrations", AltText = "Parasmani Parivaar Christmas celebration with teachers and students" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/neel-sir-farewell-class.jpg", Title = "Dr. Neel Sir with Students", Caption = "Dr. Neel Sir with his Std 10 batch", AltText = "Dr. Neel Sir addressing a classroom of Parasmani students" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/board-exam-paper-writing.jpg", Title = "Board Exam Practice", Caption = "Board exam paper-writing practice", AltText = "Parasmani students writing papers during board exam preparation" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/neel-sir-teaching-equation.jpg", Title = "Learning with Dr. Neel Sir", Caption = "Learning with Dr. Neel Sir", AltText = "Dr. Neel Sir teaching a quadratic equation at the digital board" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/students-entering-classroom.jpg", Title = "Our Students, Our Pride", Caption = "Our students, our pride - 100/100, year after year", AltText = "Parasmani girl students seated in the classroom" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/student-of-the-year-anshi-doshi.jpg", Title = "Student of the Year", Caption = "Student of the Year - Anshi Doshi (Science 98, Maths 98)", AltText = "Student of the Year Anshi Doshi Science 98 Standard Maths 98" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/neel-sir-whiteboard-explaining.jpg", Title = "Explaining on the Board", Caption = "Dr. Neel Sir explaining on the digital board", AltText = "Dr. Neel Sir explaining triangle geometry on the digital board to students" },
+        new GalleryPhotoViewModel { ImagePath = "~/images/gallery/neel-sir-explaining-to-class.jpg", Title = "Explaining to the Class", Caption = "Dr. Neel Sir explaining concepts to the class", AltText = "Dr. Neel Sir standing before the whiteboard explaining to seated students" },
     };
 
     public IActionResult Index()
