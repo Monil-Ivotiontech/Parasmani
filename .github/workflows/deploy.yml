@@ -19,15 +19,15 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.0'   # match your project
+          dotnet-version: '10.0.x'   # match your project
 
       - name: Publish
-        run: dotnet publish path/to/Parasmani.csproj -c Release -o ./publish
+        run: dotnet publish "$(find . -name Parasmani.csproj -print -quit)" -c Release -o ./publish
 
       - name: Take site offline (releases locked DLLs on IIS)
         run: |
           echo "Updating, please wait..." > app_offline.htm
-          curl --ssl-reqd --ftp-create-dirs -T app_offline.htm \
+          curl -k --ssl-reqd --ftp-create-dirs -T app_offline.htm \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR}app_offline.htm"
 
@@ -44,6 +44,6 @@ jobs:
       - name: Bring site online
         if: always()
         run: |
-          curl --ssl-reqd -Q "DELE ${REMOTE_DIR}app_offline.htm" \
+          curl -k --ssl-reqd -Q "DELE ${REMOTE_DIR}app_offline.htm" \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/"
