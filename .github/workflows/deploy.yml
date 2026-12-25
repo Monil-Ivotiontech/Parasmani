@@ -10,6 +10,7 @@ concurrency: deploy
 env:
   # Site folder relative to the FTP login folder. Must end with /
   REMOTE_DIR: /   # subdomain folder, confirm in FTP
+  REMOTE_DIR2: httpdocs/   # parasmanituition.com
 
 jobs:
   deploy:
@@ -45,5 +46,29 @@ jobs:
         if: always()
         run: |
           curl -k --ssl-reqd -Q "DELE ${REMOTE_DIR}app_offline.htm" \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            "ftp://${{ secrets.FTP_SERVER }}/"
+
+      - name: Take parasmanituition.com offline
+        run: |
+          echo "Updating, please wait..." > app_offline.htm
+          curl -k --ssl-reqd --ftp-create-dirs -T app_offline.htm \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR2}app_offline.htm"
+
+      - name: Upload files to parasmanituition.com
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./publish/
+          server-dir: ${{ env.REMOTE_DIR2 }}
+
+      - name: Bring parasmanituition.com online
+        if: always()
+        run: |
+          curl -k --ssl-reqd -Q "DELE ${REMOTE_DIR2}app_offline.htm" \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/"
