@@ -2,15 +2,13 @@ name: Deploy .NET app
 
 on:
   push:
-    branches: [ main ]   # change if your branch is "master"
+    branches: [ main ]
   workflow_dispatch:
 
 concurrency: deploy
 
 env:
-  # Site folder relative to the FTP login folder. Must end with /
-  REMOTE_DIR: /   # subdomain folder, confirm in FTP
-  REMOTE_DIR2: httpdocs/   # parasmanituition.com
+  REMOTE_DIR: httpdocs/   # parasmanituition.com only
 
 jobs:
   deploy:
@@ -20,7 +18,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'   # match your project
+          dotnet-version: '10.0.x'
 
       - name: Publish
         run: dotnet publish "$(find . -name Parasmani.csproj -print -quit)" -c Release -o ./publish
@@ -31,6 +29,7 @@ jobs:
           curl -k --ssl-reqd --ftp-create-dirs -T app_offline.htm \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR}app_offline.htm"
+          sleep 15
 
       - name: Upload files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -46,29 +45,5 @@ jobs:
         if: always()
         run: |
           curl -k --ssl-reqd -Q "DELE ${REMOTE_DIR}app_offline.htm" \
-            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
-            "ftp://${{ secrets.FTP_SERVER }}/"
-
-      - name: Take parasmanituition.com offline
-        run: |
-          echo "Updating, please wait..." > app_offline.htm
-          curl -k --ssl-reqd --ftp-create-dirs -T app_offline.htm \
-            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
-            "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR2}app_offline.htm"
-
-      - name: Upload files to parasmanituition.com
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./publish/
-          server-dir: ${{ env.REMOTE_DIR2 }}
-
-      - name: Bring parasmanituition.com online
-        if: always()
-        run: |
-          curl -k --ssl-reqd -Q "DELE ${REMOTE_DIR2}app_offline.htm" \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/"
