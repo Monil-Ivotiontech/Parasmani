@@ -29,7 +29,7 @@ jobs:
           curl -k --ssl-reqd --ftp-create-dirs -T app_offline.htm \
             --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
             "ftp://${{ secrets.FTP_SERVER }}/${REMOTE_DIR}app_offline.htm"
-          sleep 15
+          sleep 60
 
       - name: Upload files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
